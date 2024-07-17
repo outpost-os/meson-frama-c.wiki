@@ -24,11 +24,9 @@ API signature definition. Required fields are prefixed by ``*``
 
 Frama-C execution configuration API
 
-bool set_
-
 parsing signature:
 
-```
+```meson
 void parse(
   *str: name,                                    # unique identifier
   *input: list(files|source_set|build_tgt)       # source to parse (list of sources, being a configured source set, files or files list
