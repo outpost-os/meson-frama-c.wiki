@@ -88,3 +88,5 @@ framac.parse(
 )
 ```
 If a part of the sources have dependencies in order to be generated, this can be, probably, naturally handled by meson, as the lib being an input of the function, all its own dependencies would be resolved and build for those for which it is required.
+
+the session output dir can easily be forged in the same way meson targets do: using, in the above case, a `frama-c-arch-eva.session.p`, for example, in the build directory in a similar path to the source directory (meson keeping homogeneous hierarchy between source and build directories).
