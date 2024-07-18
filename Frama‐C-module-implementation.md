@@ -59,16 +59,16 @@ We can:
 For example, considering the following library:
 
 ```meson
-sentry_arch_lib = static_library(
-    'sentry_arch',
+my_lib = static_library(
+    'mylib',
     sources: [
-        arch_source_set_config.sources(),
-        arch_header_set_config.sources(),
+        mylib_set_config.sources(),
+        mylib_header_set_config.sources(),
     ],
-    include_directories: kernel_inc,
+    include_directories: mylib_inc,
     c_args: [ target_arch_args, global_build_args ],
     install: false,
-    dependencies: [ arch_source_set_config.dependencies(), external_deps],
+    dependencies: [ mylib_source_set_config.dependencies(), external_deps],
 )
 ```
 the sources and include directories are useful for Frama-C, while some others can also be acceded through the meson internal informations used to generate the build_command.json file.
@@ -81,7 +81,7 @@ enrypoint = files('arch_eva_main.c')
 
 framac.parse(
    'frama-c-arch-eva',
-   input: sentry_arch_lib,
+   input: my_lib,
    entrypoint: entrypoint,
    timeout: 300,
    machdep: 'x86_32.gcc'
