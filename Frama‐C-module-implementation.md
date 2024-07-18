@@ -90,3 +90,17 @@ framac.parse(
 If a part of the sources have dependencies in order to be generated, this can be, probably, naturally handled by meson, as the lib being an input of the function, all its own dependencies would be resolved and build for those for which it is required.
 
 the session output dir can easily be forged in the same way meson targets do: using, in the above case, a `frama-c-arch-eva.session.p`, for example, in the build directory in a similar path to the source directory (meson keeping homogeneous hierarchy between source and build directories).
+
+
+## Link between meson frama-c plugin and Frama-C
+
+There are two ways, it seems, to interact with Frama-C:
+
+   * detect the Frama-C binary (in the way `find_program()` meson function does) and use it directly through python
+   * using the Frama-C server associated to Ivette, in order to use a programmatic mechanism. In that later case:
+      1. the server is started by the module
+      2. the module check for server existence, then, if needed, start it
+      3. the server start is under the user's responsability
+      4. it is possible to start (and configure the server's IP/port) in the plugin, and instead fallbacking to manual or spawning mode
+
+This needs to be analyzed afterward.
