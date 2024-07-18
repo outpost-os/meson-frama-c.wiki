@@ -77,7 +77,7 @@ As a consequence, the build_command.json is no more needed as the frama-c plugin
 We then can imagine:
 ```meson
 framac = import('frama-c')
-enrypoint = files('arch_eva_main.c')
+enrypoint = files('mylib_eva_main.c')
 
 framac.parse(
    'frama-c-arch-eva',
