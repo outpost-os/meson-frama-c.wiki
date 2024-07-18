@@ -103,4 +103,4 @@ There are two ways, it seems, to interact with Frama-C:
       3. the server start is under the user's responsability
       4. it is possible to start (and configure the server's IP/port) in the plugin, and instead fallbacking to manual or spawning mode
 
-This needs to be analyzed afterward.
+This needs to be analyzed afterward. The configurable server interface may be interesting for various use cases, such as using a remote service for analysis, supporting a SAAS at cloud or local LAN level, and so on. This is mostly dependent of what CEA-LSL wish to do
