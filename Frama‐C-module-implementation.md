@@ -80,7 +80,7 @@ framac = import('frama-c')
 enrypoint = files('mylib_eva_main.c')
 
 framac.parse(
-   'frama-c-arch-eva',
+   'frama-c-mylib-parse',
    input: my_lib,
    entrypoint: entrypoint,
    timeout: 300,
