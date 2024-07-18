@@ -38,3 +38,53 @@ void parse(
   depends: list(build_dep)                       # target dependencies if required (source generation, etc.)
 )
 ```
+
+To note: the input would probably be only a build-target, at least to start with, because:
+
+   * in a given repository, multiple build target exists
+   * given a repo, we may which to parse:
+      * sources associated to a given executable() (being the executable build target)
+      * sources associated to a given library()
+
+This is logic to require to analyse a build target, as associated to it, all derivative dependencies being reachable through the meson internals. In that case, this is normal to consider that:
+
+   * considering a target (executable or library, this information being useful as it impacts the frama-c options)
+   * getting the overall sources (known by meson)
+   * considering the associated API (for libraries, being defined in the library infos, through include_directory field
+
+We can:
+   * use a given entrypoint (may be manually written)
+   * reduce WP analysis to the API functions (setting the `-wp-fct` flag) when being a library
+
+For example, considering the following library:
+
+```meson
+sentry_arch_lib = static_library(
+    'sentry_arch',
+    sources: [
+        arch_source_set_config.sources(),
+        arch_header_set_config.sources(),
+    ],
+    include_directories: kernel_inc,
+    c_args: [ target_arch_args, global_build_args ],
+    install: false,
+    dependencies: [ arch_source_set_config.dependencies(), external_deps],
+)
+```
+the sources and include directories are useful for Frama-C, while some others can also be acceded through the meson internal informations used to generate the build_command.json file.
+As a consequence, the build_command.json is no more needed as the frama-c plugin has access to the meson current context.
+
+We then can imagine:
+```meson
+framac = import('frama-c')
+enrypoint = files('arch_eva_main.c')
+
+framac.parse(
+   'frama-c-arch-eva',
+   input: sentry_arch_lib,
+   entrypoint: entrypoint,
+   timeout: 300,
+   machdep: 'x86_32.gcc'
+)
+```
+If a part of the sources have dependencies in order to be generated, this can be, probably, naturally handled by meson, as the lib being an input of the function, all its own dependencies would be resolved and build for those for which it is required.
